@@ -4,12 +4,13 @@
 +  (BUCK) [Incompatible with Fabric crash report](#incompatible-with-fabric-crash-report).
 +  (BUCK, OkBuck) [Incompatible with LeakCanary](#incompatible-with-leakcanary).
 +  (OkBuck) `javax.annotation` dependency should be `compile` scope, rather `provided`.
-+  (BUCK) [Should use explicit reference to cross-module reference on `R` in Java code](#).
-+  (OkBuck) [Handle dependency conflict](#).
-+  (OkBuck) [Dependencies in local libs directory may not be imported correctly](#).
-+  (BUCK, OkBuck) [versionCode, versionName, targetSdkVersion, minSdkVersion should be set in AndroidManifest.xml](#).
++  (BUCK) [Should use explicit reference to cross-module reference on `R` in Java code](#should-use-explicit-reference-to-cross-module-reference-on-r-in-java-code).
++  (OkBuck) [Handle dependency conflict](#handle-dependency-conflict).
++  (OkBuck) [Dependencies in local libs directory may not be imported correctly](#dependencies-in-local-libs-directory-may-not-be-imported-correctly).
++  (BUCK, OkBuck) [versionCode, versionName, targetSdkVersion, minSdkVersion should be set in AndroidManifest.xml](#versioncode-versionname-targetsdkversion-minsdkversion-should-be-set-in-androidmanifestxml).
 +  (BUCK, OkBuck) BUCK doesn't support debuggable apk generation easily, current quick solution is add `android:debuggable="true"` to your AndroidManifest.xml, OkBuck will fix this in near future.
-+  (OkBuck) [Multiple application module should use the same signing config name](#). 
++  (OkBuck) [Multiple application module should use the same signing config name](#multiple-application-module-should-use-the-same-signing-config-name).
++  (BUCK) BUCK doesn't support multi-product flavors, [ref](http://stackoverflow.com/a/26001029/3077508).
 
 
 # Details
