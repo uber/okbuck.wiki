@@ -11,6 +11,7 @@
 +  (BUCK, OkBuck) BUCK doesn't support debuggable apk generation easily, current quick solution is add `android:debuggable="true"` to your AndroidManifest.xml, OkBuck will fix this in near future.
 +  (OkBuck) [Multiple application module should use the same signing config name](#multiple-application-module-should-use-the-same-signing-config-name).
 +  (BUCK) BUCK doesn't support multi-product flavors, [ref](http://stackoverflow.com/a/26001029/3077508).
++  (BUCK, OkBuck) Custom BuildConfig **must** be defined inside the `defaultConfig` block of build.gradle file, and BUCK **only** support one default BuildConfig: `DEBUG`, other config **must** be defined through Custom BuildConfig.
 
 
 # Details
