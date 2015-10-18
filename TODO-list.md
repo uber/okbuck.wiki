@@ -14,6 +14,8 @@ Contributions are welcome! If you want to help improve OkBuck, please comment on
 +  [Support non-standard gradle project structure, even custom, with configurations](#support-non-standard-gradle-project-structure-even-custom-with-configurations)
 +  [Support passing parameters to annotation processor?](#support-passing-parameters-to-annotation-processor)
 +  [Multi-product flavor and build variant support?](#multi-product-flavor-and-build-variant-support)
++  [BUCK Exopackage support](#buck-exopackage-support)
++  [FULL BUCK FEATURE SUPPORT!!!](#full-buck-feature-support)
 
 # Details
 
@@ -52,3 +54,9 @@ See [issue #28](https://github.com/Piasy/OkBuck/issues/28).
 
 ## Multi-product flavor and build variant support?
 Even though BUCK doesn't support multi-product flavor, we can still merge multiple source set and create **one flavor/variant at one time**. See [issue #29](https://github.com/Piasy/OkBuck/issues/29).
+
+## BUCK Exopackage support
+This need custom configuration. See [example](https://github.com/yolotv/CleanAndroid/blob/7ebb393aeca04492e9686e815ca265c6b57e65de/BUCK) and [issue #9](https://github.com/Piasy/OkBuck/issues/9).
+
+## FULL BUCK FEATURE SUPPORT!!!
+This is the **final goal** of OkBuck, whatever you could do with BUCK manually could be done with OkBuck **automatically**. No issue for this, keep working!
