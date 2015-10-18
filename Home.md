@@ -1,4 +1,4 @@
-Thanks for choosing OkBuck! OkBuck is under developing now, some features need to be added, and some bug exists, thanks to try OkBuck and help me improve OkBuck.
+Thanks for tring OkBuck! OkBuck is under developing now, some features need to be added, and some bug exists, thanks to try OkBuck and help me improve OkBuck.
 
 [Known caveats](https://github.com/Piasy/OkBuck/wiki/Known-caveats)
 
