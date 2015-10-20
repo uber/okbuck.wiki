@@ -9,6 +9,7 @@ Contributions are welcome! If you want to help improve OkBuck, please comment on
 +  [Better solution for dependency conflict](#better-solution-for-dependency-conflict)
 +  [Better solution for local jar dependency](#better-solution-for-local-jar-dependency)
 +  [Merge dependencies' manifest](#merge-dependencies-manifest)
++  [Merge resources in different configuration?](#)
 +  [NDK support](#ndk-support)
 +  [Let BUCK generate jar file of library module?](#let-buck-generate-jar-file-of-library-module)
 +  [Support non-standard gradle project structure, even custom, with configurations](#support-non-standard-gradle-project-structure-even-custom-with-configurations)
@@ -39,6 +40,9 @@ See [issue #8](https://github.com/Piasy/OkBuck/issues/8) and [Known caveats](htt
 
 ## Merge dependencies' manifest
 BUCK now support manifest merge, generate the corresponding rule to merge dependencies' manifest. See [issue #25](https://github.com/Piasy/OkBuck/issues/25).
+
+## Merge resources in different configuration?
+Values like `values`, `values-v21` should be able to merged during BUCK build, see [issue #30](https://github.com/Piasy/OkBuck/issues/30).
 
 ## NDK support
 See [issue #22](https://github.com/Piasy/OkBuck/issues/22).
