@@ -8,11 +8,11 @@ Contributions are welcome! If you want to help improve OkBuck, please comment on
 +  [test/androidTest support](#testandroidtest-support)
 +  [Better solution for dependency conflict](#better-solution-for-dependency-conflict)
 +  [Better solution for local jar dependency](#better-solution-for-local-jar-dependency)
-+  [Merge dependencies' manifest](#merge-dependencies-manifest)
++  [~~Merge dependencies' manifest~~](#merge-dependencies-manifest)
 +  [Merge resources in different configuration?](#)
 +  [NDK support](#ndk-support)
 +  [Let BUCK generate jar file of library module?](#let-buck-generate-jar-file-of-library-module)
-+  [Support non-standard gradle project structure, even custom, with configurations](#support-non-standard-gradle-project-structure-even-custom-with-configurations)
++  [~~Support non-standard gradle project structure, even custom, with configurations~~](#support-non-standard-gradle-project-structure-even-custom-with-configurations)
 +  [Support passing parameters to annotation processor?](#support-passing-parameters-to-annotation-processor)
 +  [Multi-product flavor and build variant support?](#multi-product-flavor-and-build-variant-support)
 +  [BUCK Exopackage support](#buck-exopackage-support)
@@ -38,8 +38,10 @@ See [issue #7](https://github.com/Piasy/OkBuck/issues/7) and [Known caveats](htt
 ## Better solution for local jar dependency
 See [issue #8](https://github.com/Piasy/OkBuck/issues/8) and [Known caveats](https://github.com/Piasy/OkBuck/wiki/Known-caveats#dependencies-in-local-libs-directory-may-not-be-imported-correctly).
 
-## Merge dependencies' manifest
+## ~~Merge dependencies' manifest~~
 BUCK now support manifest merge, generate the corresponding rule to merge dependencies' manifest. See [issue #25](https://github.com/Piasy/OkBuck/issues/25).
+
+Done by [#36](https://github.com/Piasy/OkBuck/pull/36).
 
 ## Merge resources in different configuration?
 Values like `values`, `values-v21` should be able to merged during BUCK build, see [issue #30](https://github.com/Piasy/OkBuck/issues/30).
@@ -50,8 +52,10 @@ See [issue #22](https://github.com/Piasy/OkBuck/issues/22).
 ## Let BUCK generate jar file of library module?
 I haven't dig into it, but I think it could. See [issue #26](https://github.com/Piasy/OkBuck/issues/26).
 
-## Support non-standard gradle project structure, even custom, with configurations
+## ~~Support non-standard gradle project structure, even custom, with configurations~~
 See [issue #27](https://github.com/Piasy/OkBuck/issues/27).
+
+Done by [#36](https://github.com/Piasy/OkBuck/pull/36).
 
 ## Support passing parameters to annotation processor?
 See [issue #28](https://github.com/Piasy/OkBuck/issues/28).
