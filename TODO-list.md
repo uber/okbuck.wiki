@@ -55,7 +55,7 @@ I haven't dig into it, but I think it could. See [issue #26](https://github.com/
 ## ~~Support non-standard gradle project structure, even custom, with configurations~~
 See [issue #27](https://github.com/Piasy/OkBuck/issues/27).
 
-Done by [#36](https://github.com/Piasy/OkBuck/pull/36).
+Done by [#36](https://github.com/Piasy/OkBuck/pull/36). Example is [the dummylibrary module](https://github.com/Piasy/OkBuck/tree/master/dummylibrary).
 
 ## Support passing parameters to annotation processor?
 See [issue #28](https://github.com/Piasy/OkBuck/issues/28).
