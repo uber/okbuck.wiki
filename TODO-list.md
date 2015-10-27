@@ -10,12 +10,13 @@ Contributions are welcome! If you want to help improve OkBuck, please comment on
 +  [Better solution for local jar dependency](#better-solution-for-local-jar-dependency)
 +  [~~Merge dependencies' manifest~~](#merge-dependencies-manifest)
 +  [Merge resources in different configuration?](#)
-+  [NDK support](#ndk-support)
++  [~~NDK support~~](#ndk-support)
 +  [Let BUCK generate jar file of library module?](#let-buck-generate-jar-file-of-library-module)
 +  [~~Support non-standard gradle project structure, even custom, with configurations~~](#support-non-standard-gradle-project-structure-even-custom-with-configurations)
 +  [Support passing parameters to annotation processor?](#support-passing-parameters-to-annotation-processor)
 +  [Multi-product flavor and build variant support?](#multi-product-flavor-and-build-variant-support)
 +  [BUCK Exopackage support](#buck-exopackage-support)
++  [NDK integration](#ndk-integration)
 +  [FULL BUCK FEATURE SUPPORT!!!](#full-buck-feature-support)
 
 # Details
@@ -46,8 +47,10 @@ Done by [#36](https://github.com/Piasy/OkBuck/pull/36).
 ## Merge resources in different configuration?
 Values like `values`, `values-v21` should be able to merged during BUCK build, see [issue #30](https://github.com/Piasy/OkBuck/issues/30).
 
-## NDK support
+## ~~NDK support~~
 See [issue #22](https://github.com/Piasy/OkBuck/issues/22).
+
+Done by [#37](https://github.com/Piasy/OkBuck/pull/37). This support means prebuilt native library support, NDK integration will be another issue.
 
 ## Let BUCK generate jar file of library module?
 I haven't dig into it, but I think it could. See [issue #26](https://github.com/Piasy/OkBuck/issues/26).
@@ -65,6 +68,9 @@ Even though BUCK doesn't support multi-product flavor, we can still merge multip
 
 ## BUCK Exopackage support
 This need custom configuration. See [example](https://github.com/yolotv/CleanAndroid/blob/7ebb393aeca04492e9686e815ca265c6b57e65de/BUCK) and [issue #9](https://github.com/Piasy/OkBuck/issues/9).
+
+## NDK integration
+See [issue #38](https://github.com/Piasy/OkBuck/issues/38).
 
 ## FULL BUCK FEATURE SUPPORT!!!
 This is the **final goal** of OkBuck, whatever you could do with BUCK manually could be done with OkBuck **automatically**. No issue for this, keep working!
