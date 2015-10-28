@@ -3,7 +3,7 @@
 +  (BUCK) Incompatible with AndroidAnnotations, the same reason as ButterKnife.
 +  (BUCK) [Incompatible with RetroLambda](#incompatible-with-retrolambda).
 +  (BUCK) [Incompatible with Fabric crash report](#incompatible-with-fabric-crash-report).
-+  (BUCK, OkBuck) [Incompatible with LeakCanary](#incompatible-with-leakcanary).
++  (BUCK, OkBuck) [~~Incompatible with LeakCanary~~](#incompatible-with-leakcanary).
 +  (OkBuck) `javax.annotation` dependency should be `compile` scope, rather `provided`.
 +  (BUCK) [Should use explicit reference to cross-module reference on `R` in Java code](#should-use-explicit-reference-to-cross-module-reference-on-r-in-java-code).
 +  (OkBuck) [Handle dependency conflict](#handle-dependency-conflict).
@@ -36,8 +36,10 @@ Workaround:
   +  Define a BuildConfig in build.gradle, with default value to disable fabric (not call Fabric.with(...) method) but flavor value to enable it. 
   +  Then use OkBuck and BUCK in daily develop build, but use gradle build to release.
 
-## Incompatible with LeakCanary
+## ~~Incompatible with LeakCanary~~
 LeakCanary library have declare some component in its AndroidManifest.xml file, which will be merged into the final AndroidManifest.xml in gradle build, while BUCK build will not merge AndroidManifest.xml file, more detail could be found at [#20](https://github.com/Piasy/OkBuck/issues/20).
+
+Fixed.
 
 Workaround:
   +  Similar to [Incompatible with Fabric crash report](#incompatible-with-fabric-crash-report).
