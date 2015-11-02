@@ -17,6 +17,7 @@ Contributions are welcome! If you want to help improve OkBuck, please comment on
 +  [Multi-product flavor and build variant support?](#multi-product-flavor-and-build-variant-support)
 +  [BUCK Exopackage support](#buck-exopackage-support)
 +  [NDK integration](#ndk-integration)
++  [AIDL support](https://github.com/Piasy/OkBuck/issues/40)
 +  [FULL BUCK FEATURE SUPPORT!!!](#full-buck-feature-support)
 
 # Details
