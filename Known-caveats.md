@@ -6,13 +6,13 @@
 +  (BUCK, OkBuck) [~~Incompatible with LeakCanary~~](#incompatible-with-leakcanary).
 +  (OkBuck) `javax.annotation` dependency should be `compile` scope, rather `provided`.
 +  (BUCK) [Should use explicit reference to cross-module reference on `R` in Java code](#should-use-explicit-reference-to-cross-module-reference-on-r-in-java-code).
-+  (OkBuck) [Handle dependency conflict](#handle-dependency-conflict).
-+  (OkBuck) [Dependencies in local libs directory may not be imported correctly](#dependencies-in-local-libs-directory-may-not-be-imported-correctly).
++  (OkBuck) [~~Handle dependency conflict~~](#handle-dependency-conflict).
++  (OkBuck) [~~Dependencies in local libs directory may not be imported correctly~~](#dependencies-in-local-libs-directory-may-not-be-imported-correctly).
 +  (BUCK, OkBuck) [versionCode, versionName, targetSdkVersion, minSdkVersion should be set in AndroidManifest.xml](#versioncode-versionname-targetsdkversion-minsdkversion-should-be-set-in-androidmanifestxml).
 +  (BUCK, OkBuck) BUCK doesn't support debuggable apk generation easily, current quick solution is add `android:debuggable="true"` to your AndroidManifest.xml, OkBuck will fix this in near future.
 +  (OkBuck) [Multiple application module should use the same signing config name](#multiple-application-module-should-use-the-same-signing-config-name).
-+  (BUCK) BUCK doesn't support multi-product flavors, [ref](http://stackoverflow.com/a/26001029/3077508).
-+  (BUCK, OkBuck) Custom BuildConfig **must** be defined inside the `defaultConfig` block of build.gradle file, and BUCK **only** support one default BuildConfig: `DEBUG`, other config **must** be defined through Custom BuildConfig.
++  (BUCK) ~~BUCK doesn't support multi-product flavors, [ref](http://stackoverflow.com/a/26001029/3077508)~~. OkBuck support it!
++  (BUCK, OkBuck) ~~Custom BuildConfig **must** be defined inside the `defaultConfig` block of build.gradle file, and BUCK **only** support one default BuildConfig: `DEBUG`, other config **must** be defined through Custom BuildConfig~~. OkBuck support multi-product flavors now!
 +  (OkBuck) ~~Project structure should be standard gradle project structure, e.g. `src/main/java`, `src/main/res`, etc. Maybe OkBuck will support Eclipse project structure or even custom structure in the future.~~ Fixed.
 +  (BUCK) Sub modules must locate inside root project dir
 
@@ -50,27 +50,11 @@ If you have defined a string resource named `test_string_in_module_a` in module 
 Workaround:
   +  Refer to cross module resources via explicit reference in Java code, i.e. `package.name.of.module.a.R.string.test_string_in_module_a`.
 
-## Handle dependency conflict
-If you see `*** has already been defined` or
-    
-```java
-BUILD FAILED: //app:bin#dex_merge failed on step dx with an exception:
-Multiple dex files define***
-com.android.dex.DexException: Multiple dex files define ***
-```
+## ~~Handle dependency conflict~~
+Now the **only** problem is when you use different version of the same dependency, or both from local libs jar and maven, in this condition OkBuck will fire an error when you execute `./gradlew okbuck`, in other conditions OkBuck will handle it for you!
 
-when you run `buck install app`, you come with dependency conflict, which means multiple modules (let's name them module A and module B) depend on the same dependency (such as gson), and another module (name it module C) depends on both module A and module B, then disaster happens. 
-
-Current workaround 
-  +  Move all common dependencies into one module, such as module A, and make all other modules depend on module A, e.g. module A depends on gson, module B depends on module A (which will include gson), and module C depends on module B (which will include module A and gson). 
-  +  This will be addressed in future releases of OkBuck.
-
-## Dependencies in local libs directory may not be imported correctly
-E.g. if module A depends on gson by adding `gson.jar` into libs folder, module B depends on module A and refer to Gson in Java code, BUCK build may complain that the reference to Gson can not be resolved in module B's code.
-
-Workaround:
-  +  Avoid using local dependencies.
-  +  This problem will be definitely addressed soon by OkBuck.
+## ~~Dependencies in local libs directory may not be imported correctly~~
+See above.
 
 ## `versionCode`, `versionName`, `targetSdkVersion`, `minSdkVersion` should be set in AndroidManifest.xml
 `versionCode`, `versionName`, `targetSdkVersion`, `minSdkVersion` should be set in AndroidManifest.xml rather in build.gradle, i.e.
