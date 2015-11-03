@@ -9,7 +9,7 @@ Contributions are welcome! If you want to help improve OkBuck, please comment on
 +  [~~Better solution for dependency conflict~~](#better-solution-for-dependency-conflict)
 +  [~~Better solution for local jar dependency~~](#better-solution-for-local-jar-dependency)
 +  [~~Merge dependencies' manifest~~](#merge-dependencies-manifest)
-+  [~~Merge resources in different configuration?~~](#)
++  [~~Merge resources in different configuration?~~](#merge-resources-in-different-configuration)
 +  [~~NDK support~~](#ndk-support)
 +  [Let BUCK generate jar file of library module?](#let-buck-generate-jar-file-of-library-module)
 +  [~~Support non-standard gradle project structure, even custom, with configurations~~](#support-non-standard-gradle-project-structure-even-custom-with-configurations)
