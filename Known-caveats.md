@@ -57,7 +57,7 @@ Now the **only** problem is when you use different version of the same dependenc
 See above.
 
 ## `versionCode`, `versionName`, `targetSdkVersion`, `minSdkVersion` should be set in AndroidManifest.xml
-`versionCode`, `versionName`, `targetSdkVersion`, `minSdkVersion` should be set in AndroidManifest.xml rather in build.gradle, i.e.
+`versionCode`, `versionName`, `targetSdkVersion`, `minSdkVersion` should be set both in AndroidManifest.xml and build.gradle, i.e.
 
 ```xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
