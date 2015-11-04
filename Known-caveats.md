@@ -11,7 +11,8 @@
 +  (BUCK, OkBuck) [versionCode, versionName, targetSdkVersion, minSdkVersion should be set in AndroidManifest.xml](#versioncode-versionname-targetsdkversion-minsdkversion-should-be-set-in-androidmanifestxml).
 +  (BUCK, OkBuck) BUCK doesn't support debuggable apk generation easily, current quick solution is add `android:debuggable="true"` to your AndroidManifest.xml, OkBuck will fix this in near future.
 +  (OkBuck) [Multiple application module should use the same signing config name](#multiple-application-module-should-use-the-same-signing-config-name).
-+  (BUCK) ~~BUCK doesn't support multi-product flavors, [ref](http://stackoverflow.com/a/26001029/3077508)~~. OkBuck support it!
++  (BUCK) ~~BUCK doesn't support multi-product flavors, [ref](http://stackoverflow.com/a/26001029/3077508)~~. OkBuck support it! 
+  +  After execute `./gradlew okbuck`, every application module will have buck alias `nameFlavorVariant` for each flavor and variant, if no flavor, only variant alias, i.e. `appDebug`, `appRelease`, `appDevDebug`, etc.
 +  (BUCK, OkBuck) ~~Custom BuildConfig **must** be defined inside the `defaultConfig` block of build.gradle file, and BUCK **only** support one default BuildConfig: `DEBUG`, other config **must** be defined through Custom BuildConfig~~. OkBuck support multi-product flavors now!
 +  (OkBuck) ~~Project structure should be standard gradle project structure, e.g. `src/main/java`, `src/main/res`, etc. Maybe OkBuck will support Eclipse project structure or even custom structure in the future.~~ Fixed.
 +  (BUCK) Sub modules must locate inside root project dir
