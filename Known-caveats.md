@@ -52,7 +52,7 @@ Workaround:
   +  Refer to cross module resources via explicit reference in Java code, i.e. `package.name.of.module.a.R.string.test_string_in_module_a`.
 
 ## ~~Handle dependency conflict~~
-Now the **only** problem is when you use different version of the same dependency, or both from local libs jar and maven, in this condition OkBuck will fire an error when you execute `./gradlew okbuck`, in other conditions OkBuck will handle it for you!
+Now the **only** problem is when you use different version of the same dependency, or both from local libs jar and maven, in order to detect this problem as soon as possible, OkBuck has an option named `checkDepConflict`, if set to `true`, in this condition OkBuck will fire an error when you execute `./gradlew okbuck`, in other conditions OkBuck will handle it for you! but current implementation is quite naive, so this option is `false` by default.
 
 ## ~~Dependencies in local libs directory may not be imported correctly~~
 See above.
