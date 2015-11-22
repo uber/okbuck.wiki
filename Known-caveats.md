@@ -57,10 +57,10 @@ Now the **only** problem is when you use different version of the same dependenc
 ## ~~Dependencies in local libs directory may not be imported correctly~~
 See above.
 
-## ~~`versionCode`, `versionName`, `targetSdkVersion`, `minSdkVersion` should be set in AndroidManifest.xml
-`versionCode`, `versionName`, `targetSdkVersion`, `minSdkVersion` should be set both in AndroidManifest.xml and build.gradle~~. No need to specify these field in `AndroidManifest.xml`, just declare in your `build.gradle` file, and OkBuck will handle them for you.
+## ~~`versionCode`, `versionName`, `targetSdkVersion`, `minSdkVersion` should be set in AndroidManifest.xml~~
+`versionCode`, `versionName`, `targetSdkVersion`, `minSdkVersion` should be set both in AndroidManifest.xml and build.gradle. 
 
-This caveat may be filled in future releases of OkBuck.
+Since 0.4.5, no need to specify these field in `AndroidManifest.xml`, just declare in your `build.gradle` file, and OkBuck will handle them for you.
 
 ## Multiple application module should use the same signing config name
 OkBuck support multiple application module, but with one limitation: their signing config must use the same name in their module build.gradle, but could use different field value.
