@@ -8,8 +8,8 @@
 +  (BUCK) [Should use explicit reference to cross-module reference on `R` in Java code](#should-use-explicit-reference-to-cross-module-reference-on-r-in-java-code).
 +  (OkBuck) [~~Handle dependency conflict~~](#handle-dependency-conflict).
 +  (OkBuck) [~~Dependencies in local libs directory may not be imported correctly~~](#dependencies-in-local-libs-directory-may-not-be-imported-correctly).
-+  (BUCK, OkBuck) [versionCode, versionName, targetSdkVersion, minSdkVersion should be set in AndroidManifest.xml](#versioncode-versionname-targetsdkversion-minsdkversion-should-be-set-in-androidmanifestxml).
-+  (BUCK, OkBuck) BUCK doesn't support debuggable apk generation easily, current quick solution is add `android:debuggable="true"` to your AndroidManifest.xml, OkBuck will fix this in near future.
++  (BUCK, OkBuck) [~~versionCode, versionName, targetSdkVersion, minSdkVersion should be set in AndroidManifest.xml~~](#versioncode-versionname-targetsdkversion-minsdkversion-should-be-set-in-androidmanifestxml).
++  (BUCK, OkBuck) ~~BUCK doesn't support debuggable apk generation easily, current quick solution is add `android:debuggable="true"` to your AndroidManifest.xml, OkBuck will fix this in near future~~. It's added since 0.4.5.
 +  (OkBuck) [Multiple application module should use the same signing config name](#multiple-application-module-should-use-the-same-signing-config-name).
 +  (BUCK) ~~BUCK doesn't support multi-product flavors, [ref](http://stackoverflow.com/a/26001029/3077508)~~. OkBuck support it! 
   +  After execute `./gradlew okbuck`, every application module will have buck alias `nameFlavorVariant` for each flavor and variant, if no flavor, only variant alias, i.e. `appDebug`, `appRelease`, `appDevDebug`, etc.
@@ -57,23 +57,8 @@ Now the **only** problem is when you use different version of the same dependenc
 ## ~~Dependencies in local libs directory may not be imported correctly~~
 See above.
 
-## `versionCode`, `versionName`, `targetSdkVersion`, `minSdkVersion` should be set in AndroidManifest.xml
-`versionCode`, `versionName`, `targetSdkVersion`, `minSdkVersion` should be set both in AndroidManifest.xml and build.gradle, i.e.
-
-```xml
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-        package="com.github.piasy.okbuck.example"
-        android:versionCode="1"
-        android:versionName="1.0"
-    >
-
-    <uses-sdk
-            android:targetSdkVersion="23"
-            android:minSdkVersion="15"
-            />
-            ...
-</manifest>
-```
+## ~~`versionCode`, `versionName`, `targetSdkVersion`, `minSdkVersion` should be set in AndroidManifest.xml
+`versionCode`, `versionName`, `targetSdkVersion`, `minSdkVersion` should be set both in AndroidManifest.xml and build.gradle~~. No need to specify these field in `AndroidManifest.xml`, just declare in your `build.gradle` file, and OkBuck will handle them for you.
 
 This caveat may be filled in future releases of OkBuck.
 
