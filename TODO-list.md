@@ -5,7 +5,7 @@ Contributions are welcome! If you want to help improve OkBuck, please comment on
 +  [Proguard support](#proguard-support)
 +  [~~Make debug build of BUCK debuggable~~](#make-debug-build-of-buck-debuggable)
 +  [~~Let `okbuckDebug`, `okbuckRelease` create really debug and release BUCK config~~](#let-okbuckdebug-okbuckrelease-create-really-debug-and-release-buck-config)
-+  [test/androidTest support](#testandroidtest-support)
++  [~~test/androidTest support~~](#testandroidtest-support)
 +  [~~Better solution for dependency conflict~~](#better-solution-for-dependency-conflict)
 +  [~~Better solution for local jar dependency~~](#better-solution-for-local-jar-dependency)
 +  [~~Merge dependencies' manifest~~](#merge-dependencies-manifest)
@@ -37,6 +37,8 @@ After two months use of BUCK, I don't think this is really necessary.
 
 ## test/androidTest support
 Analyze the testCompile, androidTestCompile dependencies, and generate the test/instrumentation test BUCK rules to support test/instrumentation test build. See [issue #4](https://github.com/Piasy/OkBuck/issues/4).
+
+I think there is no need to do test with BUCK.
 
 ## ~~Better solution for dependency conflict~~
 See [issue #7](https://github.com/Piasy/OkBuck/issues/7) and [Known caveats](https://github.com/Piasy/OkBuck/wiki/Known-caveats#handle-dependency-conflict).
