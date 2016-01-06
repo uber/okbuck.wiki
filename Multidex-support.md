@@ -38,3 +38,25 @@ okbuck {
 ```
 
 3 . `linearAllocHardLimit` and `primaryDexPatterns` values should be determined by experiment. 
+
+You can not set these two values at first, then run `./gradlew okbuck`, then run your `buck install` command, (e.g. `buck install app`). 
+
+If buck failed with error like:
+
+```bash
+DexWithClasses buck-out/gen/.okbuck/app/aar__design-23.1.1.aar#aar_prebuilt_jar,dex.dex.jar with cost 514808 exceeds the max cost 65535 for a secondary dex file.
+```
+
+then you should set `linearAllocHardLimit` an int value greater than `514808` (the number given by buck), usually you can set a big value like `10000000`.
+
+Then run your app, if it crashes with error like:
+
+```java
+java.lang.RuntimeException: Unable to instantiate application com.github.piasy.okbuck.example.MyApp:
+ java.lang.ClassNotFoundException: Didn't find class "com.github.piasy.okbuck.example.MyApp" on path: 
+DexPathList[[zip file "/data/app/com.github.piasy.okbuck.example-2.apk"],nativeLibraryDirectories=[/data/app-lib/com.github.piasy.okbuck.example-2, /vendor/lib, /system/lib]]
+```
+
+Then you should add the missing class path into the `primaryDexPatterns` list, in format of:
+
+`com.github.piasy.okbuck.example.MyApp` ==> `^com/github/piasy/okbuck/example/MyApp^`
