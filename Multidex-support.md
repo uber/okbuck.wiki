@@ -44,7 +44,8 @@ You can not set these two values at first, then run `./gradlew okbuck`, then run
 If buck failed with error like:
 
 ```bash
-DexWithClasses buck-out/gen/.okbuck/app/aar__design-23.1.1.aar#aar_prebuilt_jar,dex.dex.jar with cost 514808 exceeds the max cost 65535 for a secondary dex file.
+DexWithClasses buck-out/gen/.okbuck/app/aar__design-23.1.1.aar#aar_prebuilt_jar,
+dex.dex.jar with cost 514808 exceeds the max cost 65535 for a secondary dex file.
 ```
 
 then you should set `linearAllocHardLimit` an int value greater than `514808` (the number given by buck), usually you can set a big value like `10000000`.
