@@ -2,7 +2,7 @@ Buck does support multidex, OkBuck support it since 0.4.7.
 
 There are 3 steps to enable it:
 
-1 . enable multidex in your build.gradle:
+1 . enable multidex in your app/build.gradle:
 
 ```gradle
 android {
@@ -21,7 +21,7 @@ dependencies {
 }
 ```
 
-2 . set OkBuck multidex related configuration:
+2 . set OkBuck multidex related configuration in your root build.gradle:
 
 ```gradle
 okbuck {
