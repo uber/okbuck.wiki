@@ -26,20 +26,26 @@ dependencies {
 ```gradle
 okbuck {
     ...
-    linearAllocHardLimit 7194304
-    primaryDexPatterns = [
-            '^com/github/piasy/okbuck/example/MyApp^',
-            '^android/support/multidex/',
-            '^com/github/piasy/okbuck/example/BuildConfig^',
-            '^com/github/promeg/xlog_android/lib/XLogConfig^',
-            '^com/squareup/leakcanary/LeakCanary^',
+    linearAllocHardLimit = [
+            app: 7194304
     ]
+    primaryDexPatterns = [
+            app: [
+                    '^com/github/piasy/okbuck/example/AppShell^',
+                    '^com/github/piasy/okbuck/example/BuildConfig^',
+                    '^android/support/multidex/',
+                    '^com/facebook/buck/android/support/exopackage/',
+                    '^com/github/promeg/xlog_android/lib/XLogConfig^',
+                    '^com/squareup/leakcanary/LeakCanary^',
+            ]
+    ]
+    ...
 }
 ```
 
 3 . `linearAllocHardLimit` and `primaryDexPatterns` values should be determined by experiment. 
 
-You can not set these two values at first, then run `./gradlew okbuck`, then run your `buck install` command, (e.g. `buck install app`). 
+The start value could be 65535 and your Application class full classpath, then run `./gradlew okbuck`, then run your `buck install` command, (e.g. `buck install -r app`). 
 
 If buck failed with error like:
 
