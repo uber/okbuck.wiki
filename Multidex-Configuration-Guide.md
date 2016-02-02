@@ -23,7 +23,7 @@ dependencies {
 
 2 . set OkBuck multidex related configuration in your root build.gradle:
 
-NOTE TAHT below are example, do not copy these into your configuration! See more at below.
+**NOTE TAHT** below are example, do not copy these into your configuration! See more at below.
 
 ```gradle
 okbuck {
