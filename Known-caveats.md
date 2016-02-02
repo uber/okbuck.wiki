@@ -3,18 +3,8 @@
 +  (BUCK) Incompatible with AndroidAnnotations, the same reason as ButterKnife.
 +  (BUCK) [Incompatible with RetroLambda](#incompatible-with-retrolambda).
 +  (BUCK) [Incompatible with Fabric crash report](#incompatible-with-fabric-crash-report).
-+  (BUCK, OkBuck) [~~Incompatible with LeakCanary~~](#incompatible-with-leakcanary).
 +  (OkBuck) `javax.annotation` dependency should be `compile` scope, rather `provided`.
 +  (BUCK) [Should use explicit reference to cross-module reference on `R` in Java code](#should-use-explicit-reference-to-cross-module-reference-on-r-in-java-code).
-+  (OkBuck) [~~Handle dependency conflict~~](#handle-dependency-conflict).
-+  (OkBuck) [~~Dependencies in local libs directory may not be imported correctly~~](#dependencies-in-local-libs-directory-may-not-be-imported-correctly).
-+  (BUCK, OkBuck) [~~versionCode, versionName, targetSdkVersion, minSdkVersion should be set in AndroidManifest.xml~~](#versioncode-versionname-targetsdkversion-minsdkversion-should-be-set-in-androidmanifestxml).
-+  (BUCK, OkBuck) ~~BUCK doesn't support debuggable apk generation easily, current quick solution is add `android:debuggable="true"` to your AndroidManifest.xml, OkBuck will fix this in near future~~. It's added since 0.4.5.
-+  (OkBuck) [Multiple application module should use the same signing config name](#multiple-application-module-should-use-the-same-signing-config-name).
-+  (BUCK) ~~BUCK doesn't support multi-product flavors, [ref](http://stackoverflow.com/a/26001029/3077508)~~. OkBuck support it! 
-  +  After execute `./gradlew okbuck`, every application module will have buck alias `nameFlavorVariant` for each flavor and variant, if no flavor, only variant alias, i.e. `appDebug`, `appRelease`, `appDevDebug`, etc.
-+  (BUCK, OkBuck) ~~Custom BuildConfig **must** be defined inside the `defaultConfig` block of build.gradle file, and BUCK **only** support one default BuildConfig: `DEBUG`, other config **must** be defined through Custom BuildConfig~~. OkBuck support multi-product flavors now!
-+  (OkBuck) ~~Project structure should be standard gradle project structure, e.g. `src/main/java`, `src/main/res`, etc. Maybe OkBuck will support Eclipse project structure or even custom structure in the future.~~ Fixed.
 +  (BUCK) Sub modules must locate inside root project dir
 
 
@@ -37,32 +27,8 @@ Workaround:
   +  Define a BuildConfig in build.gradle, with default value to disable fabric (not call Fabric.with(...) method) but flavor value to enable it. 
   +  Then use OkBuck and BUCK in daily develop build, but use gradle build to release.
 
-## ~~Incompatible with LeakCanary~~
-LeakCanary library have declare some component in its AndroidManifest.xml file, which will be merged into the final AndroidManifest.xml in gradle build, while BUCK build will not merge AndroidManifest.xml file, more detail could be found at [#20](https://github.com/Piasy/OkBuck/issues/20).
-
-Fixed.
-
-Workaround:
-  +  Similar to [Incompatible with Fabric crash report](#incompatible-with-fabric-crash-report).
-
 ## Should use explicit reference to cross-module reference on `R` in Java code
 If you have defined a string resource named `test_string_in_module_a` in module A, and refer to it by Java code in module B (i.e. `R.string.test_string_in_module_a`, and module B has declare dependency on module A), BUCK will complain that the string resource `R.string.test_string_in_module_a` is not found.
 
 Workaround:
   +  Refer to cross module resources via explicit reference in Java code, i.e. `package.name.of.module.a.R.string.test_string_in_module_a`.
-
-## ~~Handle dependency conflict~~
-Now the **only** problem is when you use different version of the same dependency, or both from local libs jar and maven, in order to detect this problem as soon as possible, OkBuck has an option named `checkDepConflict`, if set to `true`, in this condition OkBuck will fire an error when you execute `./gradlew okbuck`, in other conditions OkBuck will handle it for you! but current implementation is quite naive, so this option is `false` by default.
-
-## ~~Dependencies in local libs directory may not be imported correctly~~
-See above.
-
-## ~~`versionCode`, `versionName`, `targetSdkVersion`, `minSdkVersion` should be set in AndroidManifest.xml~~
-`versionCode`, `versionName`, `targetSdkVersion`, `minSdkVersion` should be set both in AndroidManifest.xml and build.gradle. 
-
-Since 0.4.5, no need to specify these field in `AndroidManifest.xml`, just declare in your `build.gradle` file, and OkBuck will handle them for you.
-
-## Multiple application module should use the same signing config name
-OkBuck support multiple application module, but with one limitation: their signing config must use the same name in their module build.gradle, but could use different field value.
-
-B.T.W. I think you should avoid use multiple application module in a single project.
