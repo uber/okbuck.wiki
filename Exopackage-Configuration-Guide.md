@@ -6,6 +6,8 @@ There are 4 steps to enable it:
 
 2 . set OkBuck exopackage related configuration in your root build.gradle:
 
+**NOTE TAHT** below are example, do not copy these into your configuration!
+
 ```gradle
 okbuck {
     ...
