@@ -2,6 +2,7 @@
 +  (BUCK) [Incompatible with ButterKnife](#incompatible-with-butterknife).
 +  (BUCK) Incompatible with AndroidAnnotations, the same reason as ButterKnife.
 +  (BUCK) [Incompatible with RetroLambda](#incompatible-with-retrolambda).
++  (BUCK) [Not full support of AIDL](#not-full-support-of-aidl)
 +  (BUCK) [Incompatible with Fabric crash report](#incompatible-with-fabric-crash-report).
 +  (OkBuck) `javax.annotation` dependency should be `compile` scope, rather `provided`.
 +  (BUCK) [Should use explicit reference to cross-module reference on `R` in Java code](#should-use-explicit-reference-to-cross-module-reference-on-r-in-java-code).
@@ -19,6 +20,9 @@ Workaround:
 
 ## Incompatible with RetroLambda
 BUCK can't compile with java 8, so it's incompatible with RetroLambda, no more lambda expressions. :cry:
+
+## Not full support of AIDL
+BUCK support aidl, and OkBuck can generate aidl configuration for you correctly, but BUCK can't compile `parcelable` inside aidl files, see more on [this BUCK issue](https://github.com/facebook/buck/issues/271).
 
 ## Incompatible with Fabric crash report
 Fabric crash report gradle plugin will generate an unique uuid during the process of gradle build, and will upload this uuid to its server, and this uuid will be used at runtime of your application (by adding this uuid to the string res of your app), while these jobs couldn't be done by BUCK, more detail could be found at [#10](https://github.com/Piasy/OkBuck/issues/10).
