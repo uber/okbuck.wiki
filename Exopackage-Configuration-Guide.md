@@ -14,9 +14,6 @@ okbuck {
     exopackage = [
             app: true
     ]
-    appClassSource = [
-            app: 'src/main/java/com/github/piasy/okbuck/example/AppShell.java'
-    ]
     appLibDependencies = [
             app: [
                     'buck-android-support',
@@ -30,9 +27,7 @@ okbuck {
 
 3 . Inside `exopackage` map, just add a key-value pair, key is your application module name, and value is `true` (of course true when you want enable exopackage)
 
-4 . `appClassSource` and `appLibDependencies` values are the official guide modification, which should be determined by experiment.
-
-`appClassSource` value is your AppShell class full classpath.
+4 . `appLibDependencies` is the official guide modification, which should be determined by experiment.
 
 The start value of `appLibDependencies` could be `'buck-android-support'`, then run `./gradlew okbuck`, then run your `buck install` command, (e.g. `buck install -r app`). 
 
