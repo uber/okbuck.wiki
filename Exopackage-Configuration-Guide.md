@@ -15,10 +15,23 @@ okbuck {
             app: true
     ]
     appLibDependencies = [
-            app: [
+            'appProd': [
                     'buck-android-support',
-                    'multidex',
-                    'javalibrary',
+                    'com.android.support:multidex',
+                    'libraries/javalibrary:main',
+                    'libraries/common:paidRelease',
+            ],
+            'appDev': [
+                    'buck-android-support',
+                    'com.android.support:multidex',
+                    'libraries/javalibrary:main',
+                    'libraries/common:freeDebug',
+            ],
+            'appDemo': [
+                    'buck-android-support',
+                    'com.android.support:multidex',
+                    'libraries/javalibrary:main',
+                    'libraries/common:paidRelease',
             ]
     ]
     ...
@@ -41,4 +54,4 @@ import android.support.multidex.MultiDex;
             MultiDex.install(this);
 ```
 
-then you should add `'multidex'` into `appLibDependencies` value list, and `'multidex'` is the module/jar/aar which the unfound symbol locates, and only specify its name is ok.
+then you should add `'com.android.support:multidex'` into `appLibDependencies` value list, and `'com.android.support:multidex'` is the module/jar/aar which the unfound symbol locates, and you can either set it as group name pair(`'com.android.support:multidex'`), or only name(`'multidex'`), and for local library module, it should be in the format of `"${path}:${flavor variant}"`, e.g. `'libraries/javalibrary:main'` and `'libraries/common:paidRelease'`.
