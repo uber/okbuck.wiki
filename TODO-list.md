@@ -9,7 +9,7 @@ Contributions are welcome! If you want to help improve OkBuck, please comment on
 # Details
 
 ## test/androidTest support
-Analyze the testCompile, androidTestCompile dependencies, and generate the test/instrumentation test BUCK rules to support test/instrumentation test build. See [issue #4](https://github.com/Piasy/OkBuck/issues/4).
+Analyze the testCompile, androidTestCompile dependencies, and generate the test/instrumentation test BUCK rules to support test/instrumentation test build. See [issue #4](https://github.com/Piasy/OkBuck/issues/83).
 
 ## NDK integration
 See [issue #38](https://github.com/Piasy/OkBuck/issues/38).
