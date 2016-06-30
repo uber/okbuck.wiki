@@ -22,13 +22,13 @@ Workaround:
 If you used self implement parcelable in your aidl, you need create a separate library module contains those custom implementations, otherwise BUCK build will fail. See the example of [common module](https://github.com/OkBuilds/OkBuck/tree/master/libraries/common) and [parcelable module](https://github.com/OkBuilds/OkBuck/tree/master/libraries/parcelable).
 
 ## SqlDelight work-around
-If you are using [SqlDelight](https://github.com/square/sqldelight), to let BUCK work with it, you should put all your `*.sq` files in a separate module, and add the [SqlDelightBin](https://github.com/OkBuilds/SqlDelightBin) dependency to it: 
+If you are using [SqlDelight](https://github.com/square/sqldelight), to let BUCK work with it, you should add the [SqlDelightBin](https://github.com/OkBuilds/SqlDelightBin) dependency to the module which you apply `sqldelight` plugin: 
 
 ``` gradle
 provided(group: 'com.github.okbuilds', name: 'SqlDelightBin', version: '1.0.0', ext: 'jar', classifier: '')
 ```
 
-And this separate module should only contain those `*.sq` files. See the example of [app module](https://github.com/OkBuilds/OkBuck/tree/master/app) and [sqldelightmodel module](https://github.com/OkBuilds/OkBuck/tree/master/libraries/sqldelightmodel).
+See the example of [app module](https://github.com/OkBuilds/OkBuck/tree/master/app).
 
 ## Incompatible with Fabric crash report
 Fabric crash report gradle plugin will generate an unique uuid during the process of gradle build, and will upload this uuid to its server, and this uuid will be used at runtime of your application (by adding this uuid to the string res of your app), while these jobs couldn't be done by BUCK, more detail could be found at [#10](https://github.com/Piasy/OkBuck/issues/10).
