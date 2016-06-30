@@ -22,7 +22,7 @@ Workaround:
 If you used self implement parcelable in your aidl, you need create a separate library module contains those custom implementations, otherwise BUCK build will fail. See the example of [common module](https://github.com/OkBuilds/OkBuck/tree/master/libraries/common) and [parcelable module](https://github.com/OkBuilds/OkBuck/tree/master/libraries/parcelable).
 
 ## SqlDelight work-around
-If you are using [SqlDelight](https://github.com/square/sqldelight), to let BUCK work with it, you should put all your `*.sq` files in a separate module, and add an extra dependency to it: 
+If you are using [SqlDelight](https://github.com/square/sqldelight), to let BUCK work with it, you should put all your `*.sq` files in a separate module, and add the [SqlDelightBin](https://github.com/OkBuilds/SqlDelightBin) dependency to it: 
 
 ``` gradle
 provided(group: 'com.github.okbuilds', name: 'SqlDelightBin', version: '1.0.0', ext: 'jar', classifier: '')
