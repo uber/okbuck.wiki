@@ -25,7 +25,7 @@ If you used self implement parcelable in your aidl, you need create a separate l
 If you are using [SqlDelight](https://github.com/square/sqldelight), to let BUCK work with it, you should add the [SqlDelightBin](https://github.com/OkBuilds/SqlDelightBin) dependency to the module which you apply `sqldelight` plugin: 
 
 ``` gradle
-provided(group: 'com.github.okbuilds', name: 'SqlDelightBin', version: '1.0.0', ext: 'jar', classifier: '')
+provided 'com.github.okbuilds:SqlDelightBin:0.4.3'
 ```
 
 See the example of [app module](https://github.com/OkBuilds/OkBuck/tree/master/app).
