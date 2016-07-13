@@ -1,6 +1,6 @@
 # Known caveats
 +  (BUCK) [Butterknife Usage](#butterknife-usage).
-+  (BUCK) Incompatible with AndroidAnnotations, the same reason as ButterKnife.
++  (BUCK) Incompatible with AndroidAnnotations.
 +  (BUCK) [AIDL work-around](#aidl-work-around)
 +  (BUCK) [SqlDelight work-around](#sqldelight-work-around)
 +  (BUCK) [Incompatible with Fabric crash report](#incompatible-with-fabric-crash-report).
