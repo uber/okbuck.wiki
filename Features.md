@@ -14,3 +14,4 @@
 | Intellij Project Generation | | |
 | Vector Drawables | | |
 | Custom BuildConfig Fields | | |
+| SqlDelight Support | | |
