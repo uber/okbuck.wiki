@@ -63,3 +63,5 @@ import android.support.multidex.MultiDex;
 ```
 
 then you should add `'com.android.support:multidex'` into `appLibDependencies` value list, and `'com.android.support:multidex'` is the module/jar/aar which the unfound symbol locates, and you can either set it as group name pair(`'com.android.support:multidex'`), or only name(`'multidex'`), and for local library module, it should be in the format of `"${path}:${variant}"`, e.g. `'libraries/javalibrary:main'` and `'libraries/common:paidRelease'`.
+
+库依赖的添加方式很灵活，以 `'com.android.support:multidex'` 为例，这是全名指定，也可以只指定为 `'multidex'`，如果是本地 module，就可以是 `"${path}:${variant}"` 的形式，例如 `'libraries/javalibrary:main'`，`'libraries/common:paidRelease'`。
