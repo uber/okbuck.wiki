@@ -1,3 +1,3 @@
-OkBuck is under active development but most if not all features currently supported by the android gradle plugin have support available. Please open issues for new features/bugs.
+OkBuck is under active development. Most common features used for building and testing android apps with the android gradle plugin have support available for buck. Please open issues for new features/bugs.
 
 Contributions are welcome!
