@@ -7,6 +7,7 @@
 | Proguard | | NDK Integration |
 | Manifest Placeholders | | Transform API |
 | Retrolambda | | Jack |
+| Butterknife Support | | |
 | Java Unit Tests | | |
 | Aidl | | |
 | Code Coverage | | |
