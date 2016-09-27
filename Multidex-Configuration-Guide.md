@@ -1,5 +1,3 @@
-Buck does support multidex, OkBuck support it since 0.4.7.
-
 There are 3 steps to enable it:
 
 1 . enable multidex in your app/build.gradle:
