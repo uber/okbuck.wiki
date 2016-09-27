@@ -48,9 +48,9 @@ okbuck {
 
 4 . `appLibDependencies` is the official guide modification, which should be determined by experiment.
 
-The start value of `appLibDependencies` could be `'buck-android-support'`, then run `./gradlew okbuck`, then run your `buck install` command, (e.g. `buck install -r app`). 
+The start value of `appLibDependencies` could be `'buck-android-support'`, then run your `./buckw install` command, (e.g. `./buckw install -r app`). 
 
-`appLibDependencies` 就是官方指南中涉及到的 app lib 的依赖，ExoPackage 会把 app 类单独打一个包，所以需要把它的依赖指出来。你当然可以通过某种分析工具分析出它的依赖，但是我觉得实验几次也能确定。首先把 `'buck-android-support'` 加进去，再执行 `./gradlew okbuck` 和 `buck install -r app`（具体命令需要替换），如果运行的时候报错某各类找不到，那就把它所在的库加入到依赖中。
+`appLibDependencies` 就是官方指南中涉及到的 app lib 的依赖，ExoPackage 会把 app 类单独打一个包，所以需要把它的依赖指出来。你当然可以通过某种分析工具分析出它的依赖，但是我觉得实验几次也能确定。首先把 `'buck-android-support'` 加进去，再执行 `./buckw install -r app`（具体命令需要替换），如果运行的时候报错某各类找不到，那就把它所在的库加入到依赖中。
 
 If buck failed with error like:
 
