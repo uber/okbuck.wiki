@@ -49,7 +49,7 @@ okbuck {
 
 这俩参数目前需要通过实验确定。
 
-The start value could be 65535 and your Application class full classpath, then run `./gradlew okbuck`, then run your `buck install` command, (e.g. `buck install -r app`). 
+The start value could be 65535 and your Application class full classpath, then run your `buck install` command, (e.g. `buck install -r app`). 
 
 If buck failed with error like:
 
