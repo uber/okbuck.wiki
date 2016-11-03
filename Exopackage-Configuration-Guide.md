@@ -8,7 +8,7 @@ There are 4 steps to enable it:
 
 2 . set OkBuck exopackage related configuration in your root build.gradle:
 
-**NOTE TAHT** below are example, do not copy these into your configuration! See more at below.
+**NOTE THAT** below are example, do not copy these into your configuration! See more at below.
 
 在根目录的 build.gradle 里面进行 ExoPackage 相关配置，但是注意，不要直接 copy，根据你的实际项目进行配置。
 
