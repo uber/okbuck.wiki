@@ -5,7 +5,7 @@
 | [[Exopackage|Exopackage-Configuration-Guide]] | SqlDelight Support | [Kotlin Support](https://github.com/uber/okbuck/issues/323>) |
 | Java Annotation Processors | | Databinding |
 | Proguard | | [NDK Integration](https://github.com/uber/okbuck/issues/38) |
-| Manifest Placeholders | | Transform API |
+| Manifest Placeholders | | [Transform API](https://github.com/uber/okbuck/issues/305) |
 | Retrolambda | | Jack |
 | [[Butterknife Support|Known-caveats#butterknife]] | | Renderscript |
 | Java Unit Tests | | Custom Gradle Plugin Hooks |
