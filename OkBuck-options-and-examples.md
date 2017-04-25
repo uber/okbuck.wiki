@@ -58,5 +58,8 @@ okbuck {
     wrapper {
         watch += ["**/*.sq"] // Additional files that watchman should look at.
     }
+
+    // Allows the use of custom hand-written DEFS which are automatically applied to every BUCK file
+    extraDefs += project.file('tooling/buck-defs/DEFS')
 }
 ```
