@@ -13,7 +13,7 @@ Buck looks at the contents of your inputs, not their timestamps to figure out wh
 - The upfront configuration time required to load all projects in gradle is almost non-existent in buck
 - The no-op build time accurately reflects what it should be like ideally on buck
 - When making an incremental change, if you
- - Ran a build with buck before the change
- - Make the change and run buck build
- - Then proceed to undo that change and rebuild, it is built almost instantly because buck keeps a cache of the previous states of the code as well as the current one.
+  - Ran a build with buck before the change
+  - Make the change and run buck build
+  - Then proceed to undo that change and rebuild, it is built almost instantly because buck keeps a cache of the previous states of the code as well as the current one.
 - If you make a change to the private api of a class, any projects that depend on that module will not be rebuilt in buck, as the public api has not changed.
