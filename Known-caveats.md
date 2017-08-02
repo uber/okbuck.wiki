@@ -27,7 +27,13 @@ Both X and Y depend on two different versions of `com.foo:bar`. This will lead t
 
 - Exclude `com.foo:bar` from being exported transitively to A and provide a version in A to satisfy the dependency
 - Edit X or Y to make the versions equal
-- If you have many sub projects relying on different versions, you can also do in your root project `build.gradle` for convenience
+- Add forced versions in okbuck via
+```
+dependencies {
+  forcedOkbuck "com.foo:bar:1.1"
+}
+```
+- If you have many sub projects relying on different versions, you can also do in your root project `build.gradle` for convenience. This is slower than the forced versions approach provided by okbuck as gradle performance tends to degrade with many dependency substitution rules
 ```
 subprojects {
     project.configurations.all {
