@@ -17,5 +17,5 @@
 | Robolectric Unit Tests |
 | Espresso UI Tests |
 | Android Lint |
-| Kotlin |
+| Kotlin, Groovy, Scala |
 | [Transform API](https://github.com/uber/okbuck/issues/305) |
