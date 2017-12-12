@@ -7,6 +7,14 @@ com.facebook.buck.step.StepFailedException: Failed on step dx with an exception:
 Multiple dex files define Lcom/foo/Bar;
 com.android.dex.DexException: Multiple dex files define Lcom/foo/Bar;
 ```
+or
+```
+There was an error in smart dexing step.
+com.facebook.buck.step.StepFailedException: Program type already present: com.squareup.duktape.BuildConfig
+  When running <d8>.
+com.facebook.buck.step.StepFailedException: Program type already present: com.squareup.duktape.BuildConfig
+  When running <d8>.
+```
 or when processing resources
 ```
 buck-out/bin/.okbuck/cache/__unpack_com.android.support.appcompat-v7-25.4.0.aar#aar_unzip__/res/values/values.xml:73: Original attribute defined here.
