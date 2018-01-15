@@ -81,6 +81,45 @@ Fabric crash report gradle plugin will generate an unique uuid during the gradle
 + Do not use Fabric in debug builds i.e do not call Fabric.with(...) method
 + Use buck for debug builds and gradle for release builds
 
+## Could not resolve all dependencies for configuration
+```
+* What went wrong:
+Execution failed for task ':setupOkbuck'.
+> Could not resolve all dependencies for configuration ':buckLint_deps'.
+   > Cannot resolve external dependency com.android.tools.lint:lint:25.3.2 because no repositories are defined.
+     Required by:
+         project :
+```
+This means that you likely need a repositories block in the root project `project: ` which in this case is the root build.gradle where the okbuck plugin is applied.
+An example would be:
+```
+repositories {
+  google()
+  jcenter()
+}
+```
+
+or
+
+```
+allprojects { 
+  repositories {
+    google()
+    jcenter()
+  }
+}
+```
+
+this would not work because it doesn't add a repositories block to the root project
+```
+subprojects {
+  repositories {
+    google()
+    jcenter()
+  }
+}
+```
+
 ## Other
 + Incompatible with AndroidAnnotations
 + Sub modules must be located inside root project dir
