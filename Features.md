@@ -7,9 +7,9 @@
 | Proguard |
 | Manifest Placeholders |
 | Retrolambda |
-| [[Butterknife Support|Known-caveats#butterknife]] |
+| Butterknife |
 | Java Unit Tests |
-| [[Aidl|Known-caveats#aidl]] |
+| Aidl |
 | Code Coverage |
 | Intellij Project Generation |
 | Vector Drawables |
