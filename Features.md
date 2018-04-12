@@ -1,8 +1,8 @@
 |Supported Features| Not Supported Yet |
 |---|---|
-| Build Flavors/Variants | [Flavor Dimensions](https://github.com/uber/okbuck/issues/72) |
-| [[Multidex|Multidex-Configuration-Guide]] | Databinding |
-| [[Exopackage|Exopackage-Configuration-Guide]] | [NDK Integration](https://github.com/uber/okbuck/issues/38) |
+| Build Flavors/Variants | Databinding |
+| Multidex | [NDK Integration](https://github.com/uber/okbuck/issues/38) |
+| Exopackage |
 | Java Annotation Processors |
 | Proguard |
 | Manifest Placeholders |
@@ -18,4 +18,5 @@
 | Espresso UI Tests |
 | Android Lint |
 | Kotlin, Groovy, Scala |
-| [Transform API](https://github.com/uber/okbuck/issues/305) |
+| Transform API |
+| Flavor Dimensions |
