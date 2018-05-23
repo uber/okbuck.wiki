@@ -61,5 +61,8 @@ okbuck {
 
     // Allows the use of custom hand-written DEFS which are automatically applied to every BUCK file
     extraDefs += project.file('tooling/buck-defs/DEFS')
+
+    // Set a specific buck binary or alternate buck distribution.
+    buckBinary = "com.github.facebook:buck:fc8f977a04b2847c6707668a73320ad336d20527@pex"
 }
 ```
