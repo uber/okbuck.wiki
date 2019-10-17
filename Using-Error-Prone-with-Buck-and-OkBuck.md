@@ -5,7 +5,7 @@ This page describes how OkBuck users can configure Buck to use [Error Prone](htt
 Using Error Prone on JDK 8 requires compiling with the [Error Prone javac compiler](https://search.maven.org/artifact/com.google.errorprone/javac/9%2B181-r4173-1/jar).  (If you are on JDK 11 or higher, you do not need to use Error Prone javac.)  To use this compiler with Buck, follow these steps:
 
 1. Download [javac-9+181-r4173-1.jar](https://repo1.maven.org/maven2/com/google/errorprone/javac/9+181-r4173-1/javac-9+181-r4173-1.jar).
-2. Run `tooling/errorprone/createtinyjavaxtools.sh` to create a `tinyjavaxtools.jar` that contains key classes that need to be in Buck's bootclasspath.  Usage:
+2. Run [`tooling/errorprone/createtinyjavaxtools.sh`](https://github.com/uber/okbuck/blob/master/tooling/errorprone/createtinyjavaxtools.sh) to create a `tinyjavaxtools.jar` that contains key classes that need to be in Buck's bootclasspath.  Usage:
 ```
     createtinyjavaxtools.sh path/to/javac-9+181-r4173-1.jar
 ```
@@ -35,6 +35,6 @@ compileJava {
     options.compilerArgs << '-Xplugin:ErrorProne -Xep:RemoveUnusedImports:ERROR'
 }
 ```
-With this configuration, Error Prone will run in the Buck build.  **TODO: Android**
+With this configuration, Error Prone will run in the Buck build.  To handle Android builds you can use `tasks.withType(JavaCompile)` rather than `compileJava`.  Alternately, for greater flexibility you can configure Error Prone compiler arguments inside your Buck configuration (e.g., in custom `DEFS`), though this won't be synced back to the Gradle build.
 
 At this point, OkBuck does not have integrated support for the [Gradle Error Prone plugin](https://github.com/tbroyer/gradle-errorprone-plugin), the best way to use Error Prone with Gradle.  The instructions above enable Error Prone with Buck builds, but Gradle builds on JDK 8 will break, since Error Prone javac is not being used.  To fix Gradle builds, you can add configuration [like this](https://github.com/tbroyer/gradle-errorprone-plugin/blob/50a0598e44cc08c9c6622e5d633b473329c037b9/src/main/kotlin/net/ltgt/gradle/errorprone/ErrorPronePlugin.kt#L81-L104) to fork Java builds and add the Error Prone javac to the boot classpath.
